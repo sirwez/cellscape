@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Cellscape</title>
+  <meta name="description" content="Cellscape - atlas educacional de imagens, análises e casos clínicos/laboratoriais." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="icon" type="image/png" href="assets/logo/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/logo/favicon.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="cell-page" data-page="login">
+<header class="cell-topbar">
+  <div class="cell-shell">
+    <div class="flex min-h-[72px] items-center justify-between gap-4">
+      <a href="index.html" class="cell-brand">
+        <img src="assets/logo/cellscape-symbol.png" alt="Cellscape" class="cell-brand-symbol" />
+        <img src="assets/logo/cellscape-logo-horizontal.png" alt="Cellscape - Atlas educacional de imagens e casos clínicos" class="cell-brand-full" />
+        <div class="cell-brand-text">
+          <strong>Cellscape</strong>
+          <span>Atlas educacional de imagens e casos clínicos</span>
+        </div>
+      </a>
+      <nav class="cell-nav hidden lg:flex">
+        <a data-nav href="index.html">Início</a>
+        <a data-nav href="catalogo.html">Catálogo</a>
+        <a data-nav href="casos.html">Casos</a>
+        <a data-nav href="assinatura.html">Planos</a>
+        <a data-nav data-admin-link href="admin.html">Admin</a>
+      </nav>
+      <div class="hidden md:flex items-center gap-2">
+        <a href="favoritos.html" class="cell-btn cell-btn-ghost" data-auth-only>Favoritos</a>
+        <a href="login.html" class="cell-btn cell-btn-primary" data-auth-label>Entrar</a>
+      </div>
+      <button id="mobileMenuBtn" class="cell-btn cell-btn-ghost lg:hidden">Menu</button>
+    </div>
+    <div id="mobileMenu" class="mobile-menu lg:hidden">
+      <a href="index.html">Início</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="casos.html">Casos</a>
+      <a href="assinatura.html">Planos</a>
+      <a href="favoritos.html" data-auth-only>Favoritos</a>
+      <a href="admin.html" data-admin-link>Admin</a>
+      <a href="login.html" data-auth-label>Entrar</a>
+    </div>
+  </div>
+</header>
+
+<main class="cell-shell cell-page-section">
+  <div class="cell-page-header">
+    <p class="cell-kicker">Acesso</p>
+    <h1 class="text-4xl md:text-5xl font-black tracking-tight text-[var(--deep)]">Entrar ou criar conta</h1>
+    <p class="cell-subtitle">Crie uma conta para assinar, favoritar conteúdos e acompanhar seu acesso.</p>
+  </div>
+  <div class="grid gap-6 md:grid-cols-2">
+    <form id="loginForm" class="cell-card p-6 grid gap-4">
+      <h2 class="text-2xl font-black">Login</h2>
+      <label><span class="cell-label">Email</span><input name="email" type="email" required class="cell-input" /></label>
+      <label><span class="cell-label">Senha</span><input name="password" type="password" required class="cell-input" /></label>
+      <button class="cell-btn cell-btn-primary">Entrar</button>
+    </form>
+    <form id="signupForm" class="cell-card p-6 grid gap-4">
+      <h2 class="text-2xl font-black">Cadastro</h2>
+      <label><span class="cell-label">Nome completo</span><input name="full_name" class="cell-input" /></label>
+      <label><span class="cell-label">Instituição</span><input name="institution" class="cell-input" /></label>
+      <label><span class="cell-label">Email</span><input name="email" type="email" required class="cell-input" /></label>
+      <label><span class="cell-label">Senha</span><input name="password" type="password" required class="cell-input" /></label>
+      <button class="cell-btn cell-btn-ghost">Criar conta</button>
+    </form>
+  </div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  CellApp.q('#loginForm')?.addEventListener('submit', async e => {
+    e.preventDefault();
+    await CellAuth.login(e.target.email.value.trim(), e.target.password.value);
+  });
+  CellApp.q('#signupForm')?.addEventListener('submit', async e => {
+    e.preventDefault();
+    await CellAuth.signup({ fullName:e.target.full_name.value.trim(), institution:e.target.institution.value.trim(), email:e.target.email.value.trim(), password:e.target.password.value });
+  });
+});
+</script>
+<footer class="cell-footer">
+  <div class="cell-shell cell-footer-grid">
+    <div>
+      <strong>Cellscape</strong>
+      <p>Conteúdo educacional para estudo de imagens, análises e casos clínicos/laboratoriais. Não substitui avaliação profissional.</p>
+      <p class="cell-footer-credit">© 2026 Cellscape. <a href="https://www.walpurgis.com.br" target="_blank" rel="noopener noreferrer">Projeto por Walpurgis Studio</a>.</p>
+    </div>
+    <div class="cell-footer-links">
+      <a href="termos.html">Termos</a>
+      <a href="privacidade.html">Privacidade</a>
+      <a href="assinatura.html">Planos</a>
+    </div>
+  </div>
+</footer>
+<script src="js/supabase.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>

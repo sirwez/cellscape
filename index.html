@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Início | Cellscape</title>
+  <meta name="description" content="Cellscape - atlas educacional de imagens, análises e casos clínicos/laboratoriais." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="icon" type="image/png" href="assets/logo/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/logo/favicon.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="cell-page" data-page="index">
+<header class="cell-topbar">
+  <div class="cell-shell">
+    <div class="flex min-h-[72px] items-center justify-between gap-4">
+      <a href="index.html" class="cell-brand">
+        <img src="assets/logo/cellscape-symbol.png" alt="Cellscape" class="cell-brand-symbol" />
+        <img src="assets/logo/cellscape-logo-horizontal.png" alt="Cellscape - Atlas educacional de imagens e casos clínicos" class="cell-brand-full" />
+        <div class="cell-brand-text">
+          <strong>Cellscape</strong>
+          <span>Atlas educacional de imagens e casos clínicos</span>
+        </div>
+      </a>
+      <nav class="cell-nav hidden lg:flex">
+        <a data-nav href="index.html">Início</a>
+        <a data-nav href="catalogo.html">Catálogo</a>
+        <a data-nav href="casos.html">Casos</a>
+        <a data-nav href="assinatura.html">Planos</a>
+        <a data-nav data-admin-link href="admin.html">Admin</a>
+      </nav>
+      <div class="hidden md:flex items-center gap-2">
+        <a href="favoritos.html" class="cell-btn cell-btn-ghost" data-auth-only>Favoritos</a>
+        <a href="login.html" class="cell-btn cell-btn-primary" data-auth-label>Entrar</a>
+      </div>
+      <button id="mobileMenuBtn" class="cell-btn cell-btn-ghost lg:hidden">Menu</button>
+    </div>
+    <div id="mobileMenu" class="mobile-menu lg:hidden">
+      <a href="index.html">Início</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="casos.html">Casos</a>
+      <a href="assinatura.html">Planos</a>
+      <a href="favoritos.html" data-auth-only>Favoritos</a>
+      <a href="admin.html" data-admin-link>Admin</a>
+      <a href="login.html" data-auth-label>Entrar</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="cell-page-section">
+    <div class="cell-shell grid gap-8 lg:grid-cols-[1.1fr_.9fr] items-center">
+      <div>
+        <p class="cell-kicker">Cellscape</p>
+        <h1 class="cell-title">Imagens, análises e casos clínicos para estudo técnico.</h1>
+        <p class="cell-subtitle">
+          Um atlas educacional para estudantes e profissionais explorarem conteúdos laboratoriais organizados por categoria, nível de acesso e complexidade.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="catalogo.html" class="cell-btn cell-btn-primary">Explorar catálogo</a>
+          <a href="assinatura.html" class="cell-btn cell-btn-ghost">Ver planos</a>
+        </div>
+      </div>
+      <div class="micro-card p-5">
+        <div class="micro-bg rounded-[24px]"></div>
+        <div class="mt-5 grid gap-3 sm:grid-cols-2">
+          <div class="cell-panel p-4">
+            <span class="cell-badge badge-student">Estudo guiado</span>
+            <h3 class="mt-3 font-black text-lg">Casos por nível</h3>
+            <p class="mt-1 text-sm leading-6 text-slate-600">Conteúdo gratuito e premium com progressão de dificuldade.</p>
+          </div>
+          <div class="cell-panel p-4">
+            <span class="cell-badge badge-professional">Editorial</span>
+            <h3 class="mt-3 font-black text-lg">Publicação controlada</h3>
+            <p class="mt-1 text-sm leading-6 text-slate-600">Imagens e casos criados apenas por equipe admin/staff.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cell-page-section pt-0">
+    <div class="cell-shell">
+      <div class="cell-grid cell-grid-3" id="publicStats">
+        <div class="cell-card p-6"><p class="cell-kicker">Catálogo</p><strong class="text-3xl font-black" data-stat="images">--</strong><p class="mt-2 text-slate-600">imagens publicadas</p></div>
+        <div class="cell-card p-6"><p class="cell-kicker">Casos</p><strong class="text-3xl font-black" data-stat="cases">--</strong><p class="mt-2 text-slate-600">casos educacionais</p></div>
+        <div class="cell-card p-6"><p class="cell-kicker">Premium</p><strong class="text-3xl font-black">4 planos</strong><p class="mt-2 text-slate-600">acesso por nível de conteúdo</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cell-page-section pt-0">
+    <div class="cell-shell">
+      <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between mb-5">
+        <div>
+          <p class="cell-kicker">Últimos conteúdos</p>
+          <h2 class="text-3xl font-black text-[var(--deep)]">Publicações recentes</h2>
+        </div>
+        <a href="catalogo.html" class="cell-btn cell-btn-ghost">Ver catálogo completo</a>
+      </div>
+      <div id="latestContent" class="cell-grid cell-grid-3"></div>
+    </div>
+  </section>
+</main>
+<footer class="cell-footer">
+  <div class="cell-shell cell-footer-grid">
+    <div>
+      <strong>Cellscape</strong>
+      <p>Conteúdo educacional para estudo de imagens, análises e casos clínicos/laboratoriais. Não substitui avaliação profissional.</p>
+      <p class="cell-footer-credit">© 2026 Cellscape. <a href="https://www.walpurgis.com.br" target="_blank" rel="noopener noreferrer">Projeto por Walpurgis Studio</a>.</p>
+    </div>
+    <div class="cell-footer-links">
+      <a href="termos.html">Termos</a>
+      <a href="privacidade.html">Privacidade</a>
+      <a href="assinatura.html">Planos</a>
+    </div>
+  </div>
+</footer>
+<script src="js/supabase.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+<script src="js/catalogo.js"></script>
+</body>
+</html>

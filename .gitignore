@@ -1,0 +1,14 @@
+*.sql
+supabase/config.toml
+supabase/.temp/cli-latest
+supabase/.temp/pooler-url
+supabase/.temp/project-ref
+supabase/.temp/rest-version
+supabase/.temp/gotrue-version
+supabase/.temp/storage-version
+supabase/.temp/postgres-version
+supabase/.temp/storage-migration
+supabase/.temp/linked-project.json
+supabase/functions/asaas-webhook/index.ts
+supabase/functions/create-asaas-checkout/index.ts
+supabase/functions/get-subscription-status/index.ts

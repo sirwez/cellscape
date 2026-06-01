@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Planos | Cellscape</title>
+  <meta name="description" content="Assine o Cellscape e acesse imagens, análises e casos clínicos/laboratoriais por nível de acesso." />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <link rel="icon" type="image/png" href="assets/logo/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/logo/favicon.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body class="cell-page" data-page="assinatura">
+  <header class="cell-topbar">
+    <div class="cell-shell">
+      <div class="flex min-h-[72px] items-center justify-between gap-4">
+        <a href="index.html" class="cell-brand">
+        <img src="assets/logo/cellscape-symbol.png" alt="Cellscape" class="cell-brand-symbol" />
+        <img src="assets/logo/cellscape-logo-horizontal.png" alt="Cellscape - Atlas educacional de imagens e casos clínicos" class="cell-brand-full" />
+        <div class="cell-brand-text">
+          <strong>Cellscape</strong>
+          <span>Atlas educacional de imagens e casos clínicos</span>
+        </div>
+      </a>
+
+        <nav class="cell-nav hidden lg:flex">
+          <a data-nav href="index.html">Início</a>
+          <a data-nav href="catalogo.html">Catálogo</a>
+          <a data-nav href="casos.html">Casos</a>
+          <a data-nav href="assinatura.html">Planos</a>
+          <a data-nav data-admin-link href="admin.html">Admin</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-2">
+          <a href="favoritos.html" class="cell-btn cell-btn-ghost" data-auth-only>Favoritos</a>
+          <a href="login.html" class="cell-btn cell-btn-primary" data-auth-label>Entrar</a>
+        </div>
+
+        <button id="mobileMenuBtn" class="cell-btn cell-btn-ghost lg:hidden">Menu</button>
+      </div>
+
+      <div id="mobileMenu" class="mobile-menu lg:hidden">
+        <a href="index.html">Início</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="casos.html">Casos</a>
+        <a href="assinatura.html">Planos</a>
+        <a href="favoritos.html" data-auth-only>Favoritos</a>
+        <a href="admin.html" data-admin-link>Admin</a>
+        <a href="login.html" data-auth-label>Entrar</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="cell-shell cell-page-section">
+    <section class="cell-page-header text-center">
+      <p class="cell-kicker">Planos</p>
+      <h1 class="text-4xl md:text-5xl font-black tracking-tight text-[var(--deep)]">
+        Escolha seu nível de acesso
+      </h1>
+      <p class="cell-subtitle mx-auto">
+        Conteúdos gratuitos continuam abertos. Planos pagos liberam estudos avançados,
+        casos premium, imagens técnicas e recursos de organização.
+      </p>
+    </section>
+
+    <section class="mb-8 flex justify-center">
+      <div class="cell-panel p-2 flex flex-wrap gap-2" id="cyclePicker">
+        <button class="cell-btn cell-btn-primary" data-cycle="monthly">Mensal</button>
+        <button class="cell-btn cell-btn-ghost" data-cycle="quarterly">Trimestral</button>
+        <button class="cell-btn cell-btn-ghost" data-cycle="yearly">Anual</button>
+      </div>
+    </section>
+
+    <section id="plansGrid" class="cell-grid cell-grid-4"></section>
+
+    <section class="mt-10 grid gap-5 lg:grid-cols-3">
+      <div class="cell-card p-6">
+        <p class="cell-kicker">Acesso seguro</p>
+        <h2 class="mt-2 text-xl font-black text-[var(--deep)]">Conteúdo por nível</h2>
+        <p class="mt-3 text-sm leading-6 text-slate-600">
+          Conteúdos premium não são carregados para usuários sem permissão. O catálogo mostra apenas teasers seguros.
+        </p>
+      </div>
+
+      <div class="cell-card p-6">
+        <p class="cell-kicker">Pagamento</p>
+        <h2 class="mt-2 text-xl font-black text-[var(--deep)]">Checkout via Asaas</h2>
+        <p class="mt-3 text-sm leading-6 text-slate-600">
+          Ao assinar, seus dados de cobrança são enviados com segurança para criação do cliente e da assinatura recorrente.
+        </p>
+      </div>
+
+      <div class="cell-card p-6">
+        <p class="cell-kicker">Cancelamento</p>
+        <h2 class="mt-2 text-xl font-black text-[var(--deep)]">Suporte administrativo</h2>
+        <p class="mt-3 text-sm leading-6 text-slate-600">
+          O acesso pode ser ajustado pela administração em casos de suporte, falha de pagamento ou plano institucional.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <div id="billingModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-950/60 p-4">
+    <div class="mx-auto my-8 max-w-2xl rounded-[2rem] bg-white p-5 shadow-2xl md:p-7">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p class="cell-kicker">Dados de cobrança</p>
+          <h2 id="billingModalTitle" class="mt-2 text-2xl font-black text-[var(--deep)]">
+            Finalizar assinatura
+          </h2>
+          <p class="mt-2 text-sm leading-6 text-slate-600">
+            Informe os dados necessários para criar ou atualizar seu cliente no Asaas.
+            O CPF/CNPJ é obrigatório para emissão da cobrança.
+          </p>
+        </div>
+
+        <button id="closeBillingModal" type="button" class="cell-btn cell-btn-ghost">
+          Fechar
+        </button>
+      </div>
+
+      <form id="billingForm" class="mt-6 grid gap-4">
+        <input type="hidden" name="plan_code" id="billingPlanCode" />
+        <input type="hidden" name="billing_cycle" id="billingCycle" />
+
+        <div class="grid gap-4 md:grid-cols-2">
+          <label class="block md:col-span-2">
+            <span class="text-xs font-black uppercase tracking-[0.18em] text-slate-500">
+              Nome completo / razão social
+            </span>
+            <input
+              name="billing_name"
+              id="billingName"
+              required
+              class="mt-2 w-full rounded-2xl border border-slate-200 px-4 py-3 outline-none focus:border-rose-900"
+              placeholder="Ex.: Weslley de Aquino Ferreira"
+            />
+          </label>
+
+          <label class="block">
+            <span class="text-xs font-black uppercase tracking-[0.18em] text-slate-500">
+              CPF ou CNPJ
+            </span>
+            <input
+              name="billing_cpf_cnpj"
+              id="billingCpfCnpj"
+              required
+              maxlength="18"
+              inputmode="numeric"
+              class="mt-2 w-full rounded-2xl border border-slate-200 px-4 py-3 outline-none focus:border-rose-900"
+              placeholder="Somente números"
+            />
+          </label>
+
+          <label class="block">
+            <span class="text-xs font-black uppercase tracking-[0.18em] text-slate-500">
+              Celular
+            </span>
+            <input
+              name="billing_mobile_phone"
+              id="billingMobilePhone"
+              inputmode="numeric"
+              class="mt-2 w-full rounded-2xl border border-slate-200 px-4 py-3 outline-none focus:border-rose-900"
+              placeholder="Somente números"
+            />
+          </label>
+
+          <label class="block">
+            <span class="text-xs font-black uppercase tracking-[0.18em] text-slate-500">
+              CEP
+            </span>
+            <input
+              name="billing_postal_code"
+              id="billingPostalCode"
+              inputmode="numeric"
+              class="mt-2 w-full rounded-2xl border border-slate-200 px-4 py-3 outline-none focus:border-rose-900"
+              placeholder="Opcional"
+            />
+          </label>
+
+          <label class="block">
+            <span class="text-xs font-black uppercase tracking-[0.18em] text-slate-500">
+              Bairro
+            </span>
+            <input
+              name="billing_province"
+              id="billingProvince"
+              class="mt-2 w-full rounded-2xl border border-slate-200 px-4 py-3 outline-none focus:border-rose-900"
+              placeholder="Opcional"
+            />
+          </label>
+
+          <label class="block md:col-span-2">
+            <span class="text-xs font-black uppercase tracking-[0.18em] text-slate-500">
+              Endereço
+            </span>
+            <input
+              name="billing_address"
+              id="billingAddress"
+              class="mt-2 w-full rounded-2xl border border-slate-200 px-4 py-3 outline-none focus:border-rose-900"
+              placeholder="Opcional"
+            />
+          </label>
+
+          <label class="block">
+            <span class="text-xs font-black uppercase tracking-[0.18em] text-slate-500">
+              Número
+            </span>
+            <input
+              name="billing_address_number"
+              id="billingAddressNumber"
+              class="mt-2 w-full rounded-2xl border border-slate-200 px-4 py-3 outline-none focus:border-rose-900"
+              placeholder="Opcional"
+            />
+          </label>
+
+          <label class="block">
+            <span class="text-xs font-black uppercase tracking-[0.18em] text-slate-500">
+              Complemento
+            </span>
+            <input
+              name="billing_complement"
+              id="billingComplement"
+              class="mt-2 w-full rounded-2xl border border-slate-200 px-4 py-3 outline-none focus:border-rose-900"
+              placeholder="Opcional"
+            />
+          </label>
+        </div>
+
+        <div class="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900">
+          Esses dados serão usados para criar o cliente no Asaas e poderão ser reutilizados
+          em renovações ou futuras contratações. Não coloque dados de terceiros sem autorização.
+        </div>
+
+        <button id="billingSubmitBtn" type="submit" class="cell-btn cell-btn-primary w-full justify-center py-4">
+          Ir para pagamento
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="cell-footer">
+  <div class="cell-shell cell-footer-grid">
+    <div>
+      <strong>Cellscape</strong>
+      <p>Conteúdo educacional para estudo de imagens, análises e casos clínicos/laboratoriais. Não substitui avaliação profissional.</p>
+      <p class="cell-footer-credit">© 2026 Cellscape. <a href="https://www.walpurgis.com.br" target="_blank" rel="noopener noreferrer">Projeto por Walpurgis Studio</a>.</p>
+    </div>
+    <div class="cell-footer-links">
+      <a href="termos.html">Termos</a>
+      <a href="privacidade.html">Privacidade</a>
+      <a href="assinatura.html">Planos</a>
+    </div>
+  </div>
+</footer>
+
+  <script src="js/supabase.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    const FALLBACK_PLANS = [
+      {
+        code: 'free',
+        name: 'Grátis',
+        description: 'Conteúdos abertos, catálogo gratuito e teasers premium.',
+        access_rank: 0
+      },
+      {
+        code: 'student',
+        name: 'Estudante',
+        description: 'Acesso a conteúdos introdutórios e casos educacionais de nível estudante.',
+        access_rank: 10
+      },
+      {
+        code: 'professional',
+        name: 'Profissional',
+        description: 'Acesso a conteúdos avançados, análises profissionais e casos complexos.',
+        access_rank: 20
+      },
+      {
+        code: 'institutional',
+        name: 'Institucional',
+        description: 'Acesso completo para turmas, laboratórios e instituições.',
+        access_rank: 30
+      }
+    ];
+
+    const FALLBACK_PRICES = {
+      monthly: {
+        free: 0,
+        student: 1490,
+        professional: 2990,
+        institutional: 9990
+      },
+      quarterly: {
+        free: 0,
+        student: 3990,
+        professional: 7990,
+        institutional: 26990
+      },
+      yearly: {
+        free: 0,
+        student: 14900,
+        professional: 29900,
+        institutional: 99900
+      }
+    };
+
+    const CYCLE_LABEL = {
+      monthly: 'mês',
+      quarterly: 'trimestre',
+      yearly: 'ano'
+    };
+
+    const PLAN_LABEL = {
+      free: 'Grátis',
+      student: 'Estudante',
+      professional: 'Profissional',
+      institutional: 'Institucional'
+    };
+
+    let selectedCycle = 'monthly';
+    let selectedPlanCode = null;
+    let loadedPlans = [];
+
+    document.addEventListener('DOMContentLoaded', initSubscriptionPage);
+
+    async function initSubscriptionPage() {
+      bindCyclePicker();
+      bindBillingModal();
+
+      await loadPlans();
+      renderPlans();
+    }
+
+    function bindCyclePicker() {
+      document.querySelectorAll('[data-cycle]').forEach((button) => {
+        button.addEventListener('click', () => {
+          selectedCycle = button.dataset.cycle;
+
+          document.querySelectorAll('[data-cycle]').forEach((item) => {
+            item.className = 'cell-btn cell-btn-ghost';
+          });
+
+          button.className = 'cell-btn cell-btn-primary';
+
+          renderPlans();
+        });
+      });
+    }
+
+    function bindBillingModal() {
+      document.querySelector('#closeBillingModal')?.addEventListener('click', closeBillingModal);
+
+      document.querySelector('#billingModal')?.addEventListener('click', (event) => {
+        if (event.target.id === 'billingModal') {
+          closeBillingModal();
+        }
+      });
+
+      document.querySelector('#billingCpfCnpj')?.addEventListener('input', (event) => {
+        event.target.value = formatCpfCnpj(event.target.value);
+      });
+
+      document.querySelector('#billingMobilePhone')?.addEventListener('input', (event) => {
+        event.target.value = formatPhone(event.target.value);
+      });
+
+      document.querySelector('#billingPostalCode')?.addEventListener('input', (event) => {
+        event.target.value = onlyDigits(event.target.value).slice(0, 8);
+      });
+
+      document.querySelector('#billingForm')?.addEventListener('submit', submitBillingForm);
+    }
+
+    async function loadPlans() {
+      if (!CellSupabase.isConfigured()) {
+        loadedPlans = FALLBACK_PLANS;
+        return;
+      }
+
+      const { data, error } = await CellSupabase.client
+        .from('subscription_plans')
+        .select('*, subscription_prices(*)')
+        .eq('active', true)
+        .order('access_rank');
+
+      if (error) {
+        CellApp.toast(CellSupabase.errorMessage(error), 'error');
+        loadedPlans = FALLBACK_PLANS;
+        return;
+      }
+
+      loadedPlans = data?.length ? data : FALLBACK_PLANS;
+    }
+
+    function renderPlans() {
+      const root = document.querySelector('#plansGrid');
+      if (!root) return;
+
+      root.innerHTML = loadedPlans.map((plan) => {
+        const price = getPrice(plan);
+        const isProfessional = plan.code === 'professional';
+
+        return `
+          <article class="cell-card p-6 flex flex-col">
+            <div class="flex items-center justify-between gap-3">
+              ${CellApp.badge(plan.code)}
+              ${isProfessional ? '<span class="cell-badge badge-professional">Mais completo</span>' : ''}
+            </div>
+
+            <h2 class="mt-5 text-2xl font-black text-[var(--deep)]">
+              ${CellApp.escapeHtml(plan.name || PLAN_LABEL[plan.code] || plan.code)}
+            </h2>
+
+            <p class="mt-2 text-sm leading-6 text-slate-600">
+              ${CellApp.escapeHtml(plan.description || '')}
+            </p>
+
+            <div class="mt-6">
+              <strong class="text-3xl font-black">
+                ${CellApp.money(price)}
+              </strong>
+              <span class="text-sm text-slate-500"> / ${CYCLE_LABEL[selectedCycle]}</span>
+            </div>
+
+            <ul class="mt-6 flex-1 space-y-2 text-sm text-slate-700">
+              ${features(plan.code).map((item) => `<li>✓ ${CellApp.escapeHtml(item)}</li>`).join('')}
+            </ul>
+
+            <button
+              type="button"
+              class="cell-btn ${plan.code === 'free' ? 'cell-btn-ghost' : 'cell-btn-primary'} mt-6 justify-center"
+              data-subscribe-plan="${CellApp.escapeHtml(plan.code)}"
+            >
+              ${plan.code === 'free' ? 'Continuar grátis' : 'Assinar plano'}
+            </button>
+          </article>
+        `;
+      }).join('');
+
+      document.querySelectorAll('[data-subscribe-plan]').forEach((button) => {
+        button.addEventListener('click', () => handlePlanClick(button.dataset.subscribePlan));
+      });
+    }
+
+    function getPrice(plan) {
+      const price = plan.subscription_prices?.find((item) => item.billing_cycle === selectedCycle);
+      if (price) return Number(price.price_cents || 0);
+
+      return FALLBACK_PRICES[selectedCycle]?.[plan.code] || 0;
+    }
+
+    function features(code) {
+      return {
+        free: [
+          'Conteúdos gratuitos',
+          'Teasers premium',
+          'Conta básica'
+        ],
+        student: [
+          'Tudo do grátis',
+          'Conteúdos de nível estudante',
+          'Favoritos'
+        ],
+        professional: [
+          'Tudo do estudante',
+          'Casos avançados',
+          'Análises profissionais'
+        ],
+        institutional: [
+          'Acesso completo',
+          'Uso em turmas/instituições',
+          'Suporte administrativo'
+        ]
+      }[code] || [];
+    }
+
+    async function handlePlanClick(planCode) {
+      if (planCode === 'free') {
+        location.href = 'catalogo.html';
+        return;
+      }
+
+      try {
+        await CellAuth.requireAuth();
+      } catch (error) {
+        return;
+      }
+
+      selectedPlanCode = planCode;
+
+      document.querySelector('#billingPlanCode').value = planCode;
+      document.querySelector('#billingCycle').value = selectedCycle;
+
+      const planName = PLAN_LABEL[planCode] || planCode;
+      const cycleName = selectedCycle === 'monthly'
+        ? 'mensal'
+        : selectedCycle === 'quarterly'
+          ? 'trimestral'
+          : 'anual';
+
+      document.querySelector('#billingModalTitle').textContent = `Assinar plano ${planName} ${cycleName}`;
+
+      await prefillBillingForm();
+
+      document.querySelector('#billingModal').classList.remove('hidden');
+      document.querySelector('#billingName')?.focus();
+    }
+
+    async function prefillBillingForm() {
+      const profile = CellAuth.profile || {};
+
+      setValue('#billingName', profile.billing_name || profile.full_name || '');
+      setValue('#billingCpfCnpj', formatCpfCnpj(profile.billing_cpf_cnpj || ''));
+      setValue('#billingMobilePhone', formatPhone(profile.billing_mobile_phone || ''));
+      setValue('#billingPostalCode', profile.billing_postal_code || '');
+      setValue('#billingProvince', profile.billing_province || '');
+      setValue('#billingAddress', profile.billing_address || '');
+      setValue('#billingAddressNumber', profile.billing_address_number || '');
+      setValue('#billingComplement', profile.billing_complement || '');
+    }
+
+    function setValue(selector, value) {
+      const element = document.querySelector(selector);
+      if (element && !element.value) {
+        element.value = value || '';
+      }
+    }
+
+    function closeBillingModal() {
+      document.querySelector('#billingModal').classList.add('hidden');
+    }
+
+    async function submitBillingForm(event) {
+      event.preventDefault();
+
+      const submitButton = document.querySelector('#billingSubmitBtn');
+      const originalText = submitButton.textContent;
+
+      const fd = new FormData(event.target);
+
+      const payload = {
+        plan_code: String(fd.get('plan_code') || selectedPlanCode || '').trim(),
+        billing_cycle: String(fd.get('billing_cycle') || selectedCycle || '').trim(),
+        billing_name: String(fd.get('billing_name') || '').trim(),
+        billing_cpf_cnpj: onlyDigits(fd.get('billing_cpf_cnpj')),
+        billing_mobile_phone: onlyDigits(fd.get('billing_mobile_phone')),
+        billing_postal_code: onlyDigits(fd.get('billing_postal_code')),
+        billing_address: String(fd.get('billing_address') || '').trim(),
+        billing_address_number: String(fd.get('billing_address_number') || '').trim(),
+        billing_complement: String(fd.get('billing_complement') || '').trim(),
+        billing_province: String(fd.get('billing_province') || '').trim()
+      };
+
+      if (!payload.billing_name || payload.billing_name.length < 3) {
+        CellApp.toast('Informe o nome completo ou razão social.', 'error');
+        return;
+      }
+
+      if (![11, 14].includes(payload.billing_cpf_cnpj.length)) {
+        CellApp.toast('Informe um CPF com 11 dígitos ou CNPJ com 14 dígitos.', 'error');
+        return;
+      }
+
+      try {
+        submitButton.disabled = true;
+        submitButton.textContent = 'Criando assinatura...';
+
+        const { data, error } = await CellSupabase.client.functions.invoke(
+          'create-asaas-checkout',
+          { body: payload }
+        );
+
+        if (error) {
+          CellApp.toast(CellSupabase.errorMessage(error), 'error');
+          return;
+        }
+
+        if (data?.checkoutUrl) {
+          location.href = data.checkoutUrl;
+          return;
+        }
+
+        CellApp.toast('Assinatura criada, mas o Asaas não retornou URL de pagamento.', 'error');
+      } catch (error) {
+        CellApp.toast(CellSupabase.errorMessage(error), 'error');
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = originalText;
+      }
+    }
+
+    function onlyDigits(value) {
+      return String(value || '').replace(/\D/g, '');
+    }
+
+    function formatCpfCnpj(value) {
+      const digits = onlyDigits(value).slice(0, 14);
+
+      if (digits.length <= 11) {
+        return digits
+          .replace(/^(\d{3})(\d)/, '$1.$2')
+          .replace(/^(\d{3})\.(\d{3})(\d)/, '$1.$2.$3')
+          .replace(/^(\d{3})\.(\d{3})\.(\d{3})(\d)/, '$1.$2.$3-$4');
+      }
+
+      return digits
+        .replace(/^(\d{2})(\d)/, '$1.$2')
+        .replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3')
+        .replace(/^(\d{2})\.(\d{3})\.(\d{3})(\d)/, '$1.$2.$3/$4')
+        .replace(/^(\d{2})\.(\d{3})\.(\d{3})\/(\d{4})(\d)/, '$1.$2.$3/$4-$5');
+    }
+
+    function formatPhone(value) {
+      const digits = onlyDigits(value).slice(0, 11);
+
+      if (digits.length <= 10) {
+        return digits
+          .replace(/^(\d{2})(\d)/, '($1) $2')
+          .replace(/(\d{4})(\d)/, '$1-$2');
+      }
+
+      return digits
+        .replace(/^(\d{2})(\d)/, '($1) $2')
+        .replace(/(\d{5})(\d)/, '$1-$2');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo | Cellscape</title>
+  <meta name="description" content="Cellscape - atlas educacional de imagens, análises e casos clínicos/laboratoriais." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="icon" type="image/png" href="assets/logo/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/logo/favicon.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="cell-page" data-page="catalogo">
+<header class="cell-topbar">
+  <div class="cell-shell">
+    <div class="flex min-h-[72px] items-center justify-between gap-4">
+      <a href="index.html" class="cell-brand">
+        <img src="assets/logo/cellscape-symbol.png" alt="Cellscape" class="cell-brand-symbol" />
+        <img src="assets/logo/cellscape-logo-horizontal.png" alt="Cellscape - Atlas educacional de imagens e casos clínicos" class="cell-brand-full" />
+        <div class="cell-brand-text">
+          <strong>Cellscape</strong>
+          <span>Atlas educacional de imagens e casos clínicos</span>
+        </div>
+      </a>
+      <nav class="cell-nav hidden lg:flex">
+        <a data-nav href="index.html">Início</a>
+        <a data-nav href="catalogo.html">Catálogo</a>
+        <a data-nav href="casos.html">Casos</a>
+        <a data-nav href="assinatura.html">Planos</a>
+        <a data-nav data-admin-link href="admin.html">Admin</a>
+      </nav>
+      <div class="hidden md:flex items-center gap-2">
+        <a href="favoritos.html" class="cell-btn cell-btn-ghost" data-auth-only>Favoritos</a>
+        <a href="login.html" class="cell-btn cell-btn-primary" data-auth-label>Entrar</a>
+      </div>
+      <button id="mobileMenuBtn" class="cell-btn cell-btn-ghost lg:hidden">Menu</button>
+    </div>
+    <div id="mobileMenu" class="mobile-menu lg:hidden">
+      <a href="index.html">Início</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="casos.html">Casos</a>
+      <a href="assinatura.html">Planos</a>
+      <a href="favoritos.html" data-auth-only>Favoritos</a>
+      <a href="admin.html" data-admin-link>Admin</a>
+      <a href="login.html" data-auth-label>Entrar</a>
+    </div>
+  </div>
+</header>
+
+<main class="cell-shell cell-page-section">
+  <div class="cell-page-header">
+    <p class="cell-kicker">Catálogo</p>
+    <h1 class="text-4xl md:text-5xl font-black tracking-tight text-[var(--deep)]">Catálogo Cellscape</h1>
+    <p class="cell-subtitle">Explore imagens e análises por categoria, nível de acesso e material. Conteúdos premium exibem apenas teaser seguro.</p>
+  </div>
+  <div class="grid gap-6 lg:grid-cols-[280px_1fr]">
+    <aside class="cell-panel p-4 h-max">
+      <button id="filterToggle" class="cell-btn cell-btn-ghost w-full lg:hidden">Filtros</button>
+      <div id="filterBody" class="hidden lg:block mt-4 lg:mt-0 space-y-4">
+        <label class="block"><span class="cell-label">Busca</span><input id="searchInput" class="cell-input" placeholder="Título, diagnóstico, categoria..." /></label>
+        <label class="block"><span class="cell-label">Nível</span><select id="accessFilter" class="cell-select"><option value="">Todos</option><option value="free">Grátis</option><option value="student">Estudante</option><option value="professional">Profissional</option><option value="institutional">Institucional</option></select></label>
+        <label class="block"><span class="cell-label">Tipo</span><select id="typeFilter" class="cell-select"><option value="">Todos</option><option value="image">Imagens</option><option value="case">Casos</option></select></label>
+        <label class="block"><span class="cell-label">Ordenação</span><select id="sortFilter" class="cell-select"><option value="recent">Recentes</option><option value="title">Título</option><option value="access">Nível</option></select></label>
+      </div>
+    </aside>
+    <section>
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-5">
+        <div><strong id="resultCount" class="text-slate-800">Carregando...</strong><p class="text-sm text-slate-500">Conteúdos publicados e teasers premium.</p></div>
+        <a href="assinatura.html" class="cell-btn cell-btn-primary">Assinar para acessar mais</a>
+      </div>
+      <div id="catalogGrid" class="cell-grid cell-grid-3"></div>
+      <div id="catalogPagination" class="mt-6 flex justify-center gap-2"></div>
+    </section>
+  </div>
+</main>
+<footer class="cell-footer">
+  <div class="cell-shell cell-footer-grid">
+    <div>
+      <strong>Cellscape</strong>
+      <p>Conteúdo educacional para estudo de imagens, análises e casos clínicos/laboratoriais. Não substitui avaliação profissional.</p>
+      <p class="cell-footer-credit">© 2026 Cellscape. <a href="https://www.walpurgis.com.br" target="_blank" rel="noopener noreferrer">Projeto por Walpurgis Studio</a>.</p>
+    </div>
+    <div class="cell-footer-links">
+      <a href="termos.html">Termos</a>
+      <a href="privacidade.html">Privacidade</a>
+      <a href="assinatura.html">Planos</a>
+    </div>
+  </div>
+</footer>
+<script src="js/supabase.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+<script src="js/catalogo.js"></script>
+</body>
+</html>
